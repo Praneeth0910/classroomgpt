@@ -1,4 +1,4 @@
-# Google Cloud setup
+# Google OAuth setup for local Classroom access
 
 1. Create a Google Cloud project.
 2. Enable Google Classroom API.
@@ -7,6 +7,10 @@
 5. Create OAuth Client ID → Web application.
 6. Add authorized redirect URI `http://localhost:8000/auth/google/callback`.
 7. Put client ID and secret in `.env`.
-8. Review Google's current scope verification and user-data policy before public release.
+8. The app requests the four read-only Classroom scopes and the `openid` / `userinfo.email` identity scopes listed in `classroomgpt/oauth.py`.
 
-Requested scopes are listed in `classroomgpt/oauth.py`. Do not commit `.env` or tokens.
+Do not add Drive or Google Docs scopes for this edition. The application returns Classroom attachment metadata only; PDF and document extraction accepts user-supplied bytes and does not download Classroom files.
+
+Do not commit `.env`, client secrets, refresh tokens, or access tokens. This setup does not change Google Cloud configuration or retry OAuth.
+
+The localhost callback supports the existing local Google connection. It is not, by itself, the OAuth authorization server required by ChatGPT Web for a remote MCP connector. See [ChatGPT Browser setup](CHATGPT_BROWSER_SETUP.md) before considering any remote connection.
